@@ -13,11 +13,6 @@ export interface Sector {
   description: string;
 }
 
-export interface Fact {
-  label: string;
-  value: string;
-}
-
 export interface Content {
   meta: {
     title: string;
@@ -32,44 +27,36 @@ export interface Content {
     close: string;
     language: string;
     home: string;
+    skip: string;
   };
   hero: {
-    eyebrow: string;
     title: string;
     titleAccent: string;
     subtitle: string;
     primaryCta: string;
     secondaryCta: string;
     imageAlt: string;
-    sectors: string[];
   };
   brands: {
     label: string;
-    note: string;
     items: string[];
   };
   about: {
-    eyebrow: string;
     title: string;
     paragraphs: string[];
     quote: string;
-    caption: string;
     imageAlt: string;
-    facts: Fact[];
   };
   services: {
-    eyebrow: string;
     title: string;
     intro: string;
     items: Service[];
   };
   sectors: {
-    eyebrow: string;
     title: string;
     items: Sector[];
   };
   contact: {
-    eyebrow: string;
     title: string;
     intro: string;
     emailLabel: string;
@@ -88,8 +75,15 @@ export interface Content {
       submit: string;
       sending: string;
       success: string;
-      error: string;
       privacy: string;
+      errors: {
+        name: string;
+        email: string;
+        message: string;
+        captcha: string;
+        network: string;
+        config: string;
+      };
     };
   };
   footer: {
@@ -118,9 +112,9 @@ export const content: Record<Lang, Content> = {
       close: "Cerrar",
       language: "English",
       home: "Marlexing, inicio",
+      skip: "Saltar al contenido",
     },
     hero: {
-      eyebrow: "Equipos · Repuestos · Representaciones",
       title: "Equipos y repuestos",
       titleAccent: "para la minería.",
       subtitle:
@@ -128,21 +122,14 @@ export const content: Record<Lang, Content> = {
       primaryCta: "Contactar",
       secondaryCta: "Ver servicios",
       imageAlt: "Equipo de minería en una galería subterránea",
-      sectors: [
-        "Minería subterránea",
-        "Minería de superficie",
-        "Construcción civil pesada",
-      ],
     },
     brands: {
       label: "Trayectoria con marcas líderes",
-      note: "Representaciones y equipos que formaron parte de nuestra historia.",
       items: ["Sandvik", "Normet", "Rammer", "Movax", "Sleipner", "Euromecc"],
     },
     // TODO: confirm the founding year and the current status of each brand
     // representation before publishing a timeline or "representative" claim.
     about: {
-      eyebrow: "La empresa",
       title: "Una empresa familiar, una nueva etapa.",
       paragraphs: [
         "Marlexing comercializa equipos y accesorios para la industria minera de superficie y subterránea, y para la construcción civil pesada.",
@@ -150,16 +137,9 @@ export const content: Record<Lang, Content> = {
         "Hoy iniciamos una nueva etapa con el mismo enfoque: equipos confiables, respaldo técnico y una relación directa con cada cliente.",
       ],
       quote: "Acompañamos al cliente desde el inicio del proyecto.",
-      caption: "Operaciones subterráneas",
       imageAlt: "Operario de minería en una galería subterránea",
-      facts: [
-        { label: "Oficinas", value: "Montevideo · Buenos Aires" },
-        { label: "Especialidad", value: "Minería y construcción" },
-        { label: "Enfoque", value: "Equipos, repuestos y soporte" },
-      ],
     },
     services: {
-      eyebrow: "Qué hacemos",
       title: "Equipos, repuestos y representación.",
       intro:
         "Una estructura comercial y técnica para acompañar su operación, desde la elección del equipo hasta el repuesto que la mantiene en marcha.",
@@ -187,7 +167,6 @@ export const content: Record<Lang, Content> = {
       ],
     },
     sectors: {
-      eyebrow: "Dónde trabajamos",
       title: "Minería y construcción civil pesada.",
       items: [
         {
@@ -210,7 +189,6 @@ export const content: Record<Lang, Content> = {
     // TODO: confirm that info@marlexing.com exists, who monitors it and whether
     // a phone number or street address should be published.
     contact: {
-      eyebrow: "Contacto",
       title: "Hablemos de su operación.",
       intro:
         "Respondemos consultas sobre equipos, repuestos, representaciones y soporte técnico.",
@@ -232,10 +210,17 @@ export const content: Record<Lang, Content> = {
         sending: "Enviando…",
         success:
           "Gracias. Recibimos su consulta y le responderemos a la brevedad.",
-        error:
-          "No pudimos enviar la consulta. Intente nuevamente o escriba a info@marlexing.com.",
-        privacy:
-          "Usaremos sus datos únicamente para responder su consulta.",
+        privacy: "Usaremos sus datos únicamente para responder su consulta.",
+        errors: {
+          name: "Ingrese su nombre (mínimo 2 caracteres).",
+          email: "Ingrese un email válido.",
+          message: "Cuéntenos un poco más (mínimo 10 caracteres).",
+          captcha: "La verificación venció. Vuelva a intentarlo.",
+          network:
+            "No pudimos enviar la consulta. Revise su conexión o escriba a info@marlexing.com.",
+          config:
+            "El formulario no está configurado todavía. Escriba a info@marlexing.com.",
+        },
       },
     },
     footer: {
@@ -264,9 +249,9 @@ export const content: Record<Lang, Content> = {
       close: "Close",
       language: "Español",
       home: "Marlexing, home",
+      skip: "Skip to content",
     },
     hero: {
-      eyebrow: "Equipment · Parts · Representation",
       title: "Equipment and parts",
       titleAccent: "for mining.",
       subtitle:
@@ -274,19 +259,12 @@ export const content: Record<Lang, Content> = {
       primaryCta: "Contact us",
       secondaryCta: "Our services",
       imageAlt: "Mining equipment inside an underground tunnel",
-      sectors: [
-        "Underground mining",
-        "Surface mining",
-        "Heavy civil construction",
-      ],
     },
     brands: {
       label: "Experience with leading brands",
-      note: "Representations and equipment that are part of our history.",
       items: ["Sandvik", "Normet", "Rammer", "Movax", "Sleipner", "Euromecc"],
     },
     about: {
-      eyebrow: "The company",
       title: "A family company, a new chapter.",
       paragraphs: [
         "Marlexing supplies equipment and accessories for the surface and underground mining industry, and for heavy civil construction.",
@@ -294,16 +272,9 @@ export const content: Record<Lang, Content> = {
         "Today we begin a new chapter with the same focus: reliable equipment, technical backing and a direct relationship with every customer.",
       ],
       quote: "We support the customer from the start of the project.",
-      caption: "Underground operations",
       imageAlt: "Mining worker inside an underground tunnel",
-      facts: [
-        { label: "Offices", value: "Montevideo · Buenos Aires" },
-        { label: "Specialty", value: "Mining and construction" },
-        { label: "Focus", value: "Equipment, parts and support" },
-      ],
     },
     services: {
-      eyebrow: "What we do",
       title: "Equipment, parts and representation.",
       intro:
         "A commercial and technical structure to support your operation, from choosing the right equipment to the part that keeps it running.",
@@ -331,7 +302,6 @@ export const content: Record<Lang, Content> = {
       ],
     },
     sectors: {
-      eyebrow: "Where we work",
       title: "Mining and heavy civil construction.",
       items: [
         {
@@ -346,13 +316,11 @@ export const content: Record<Lang, Content> = {
         },
         {
           title: "Heavy civil construction",
-          description:
-            "Solutions for infrastructure works and earthmoving.",
+          description: "Solutions for infrastructure works and earthmoving.",
         },
       ],
     },
     contact: {
-      eyebrow: "Contact",
       title: "Let's talk about your operation.",
       intro:
         "We answer questions about equipment, parts, representations and technical support.",
@@ -372,10 +340,19 @@ export const content: Record<Lang, Content> = {
           "Tell us which equipment, part or service you need.",
         submit: "Send inquiry",
         sending: "Sending…",
-        success: "Thank you. We received your inquiry and will get back to you shortly.",
-        error:
-          "We couldn't send your inquiry. Please try again or email info@marlexing.com.",
+        success:
+          "Thank you. We received your inquiry and will get back to you shortly.",
         privacy: "We will only use your details to respond to your inquiry.",
+        errors: {
+          name: "Please enter your name (at least 2 characters).",
+          email: "Please enter a valid email address.",
+          message: "Please tell us a little more (at least 10 characters).",
+          captcha: "The verification expired. Please try again.",
+          network:
+            "We couldn't send your inquiry. Check your connection or email info@marlexing.com.",
+          config:
+            "The form is not configured yet. Please email info@marlexing.com.",
+        },
       },
     },
     footer: {

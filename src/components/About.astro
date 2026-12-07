@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import SectionHeading from "./SectionHeading.astro";
 import teamImage from "../assets/images/underground-team.jpg";
 import type { Content } from "../data/content";
 
@@ -10,59 +11,35 @@ interface Props {
 const { t } = Astro.props;
 ---
 
-<section id="empresa" class="bg-paper py-24 md:py-32">
-  <div class="wrap grid gap-14 lg:grid-cols-12 lg:gap-20">
-    <div class="lg:col-span-5" data-reveal>
-      <figure class="relative">
+<section id="empresa" class="bg-paper py-20 md:py-28">
+  <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <figure>
         <Image
           src={teamImage}
           alt={t.about.imageAlt}
-          widths={[600, 900, 1200]}
+          widths={[900, 1200, 1600]}
           sizes="(min-width: 1024px) 40vw, 100vw"
           format="webp"
           quality={80}
           loading="lazy"
           class="aspect-[4/5] w-full object-cover"
         />
-        <figcaption
-          class="absolute bottom-4 left-4 bg-navy-950/85 px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-white/85 backdrop-blur"
-        >
-          {t.about.caption}
-        </figcaption>
-        <div
-          class="pointer-events-none absolute -bottom-5 -right-5 hidden h-28 w-28 border border-brand-600/30 lg:block"
-          aria-hidden="true"
-        >
-        </div>
       </figure>
     </div>
 
-    <div class="lg:col-span-7" data-reveal>
-      <p class="eyebrow">{t.about.eyebrow}</p>
-      <h2 class="mt-4 max-w-2xl font-serif text-4xl font-semibold leading-[1.05] tracking-[-0.025em] text-navy-900 md:text-5xl">
-        {t.about.title}
-      </h2>
+    <div class="lg:col-span-7">
+      <SectionHeading title={t.about.title} class="max-w-2xl" />
 
       <div class="prose-company mt-7 space-y-5">
-        {t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        {t.about.paragraphs.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
       </div>
 
-      <blockquote class="mt-10 border-l-2 border-brand-600 pl-5 font-serif text-2xl font-medium italic leading-snug text-navy-900">
-        “{t.about.quote}”
+      <blockquote class="mt-10 border-l-2 border-brand-600 pl-5 font-serif text-xl font-medium leading-snug text-navy-900 md:text-2xl">
+        {t.about.quote}
       </blockquote>
-
-      <dl class="mt-12 grid gap-6 border-t border-navy-900/10 pt-8 sm:grid-cols-3">
-        {
-          t.about.facts.map((fact) => (
-            <div>
-              <dt class="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-brand-700">
-                {fact.label}
-              </dt>
-              <dd class="mt-2 text-sm leading-snug text-ink-600">{fact.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
     </div>
   </div>
 </section>

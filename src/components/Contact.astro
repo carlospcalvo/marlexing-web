@@ -1,6 +1,6 @@
 ---
-import StarMark from "./StarMark.astro";
 import Arrow from "./Arrow.astro";
+import SectionHeading from "./SectionHeading.astro";
 import type { Content, Lang } from "../data/content";
 
 interface Props {
@@ -10,31 +10,20 @@ interface Props {
 
 const { t, lang } = Astro.props;
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const form = t.contact.form;
 ---
 
-<section
-  id="contacto"
-  class="relative isolate overflow-hidden bg-navy-950 py-24 text-white md:py-32"
->
-  <StarMark
-    class="pointer-events-none absolute -right-40 -top-32 -z-10 h-[36rem] w-[36rem] text-white/[0.06] md:-right-20"
-  />
-
-  <div class="wrap grid gap-14 lg:grid-cols-12 lg:gap-20">
-    <div class="lg:col-span-5" data-reveal>
-      <p class="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-brand-300">
-        {t.contact.eyebrow}
-      </p>
-      <h2 class="mt-4 max-w-md font-serif text-4xl font-semibold leading-[1.05] tracking-[-0.025em] text-white md:text-5xl">
-        {t.contact.title}
-      </h2>
-      <p class="mt-6 max-w-md text-lg leading-relaxed text-white/65">
+<section id="contacto" class="bg-navy-950 py-20 text-white md:py-28">
+  <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <SectionHeading title={t.contact.title} tone="light" class="max-w-md" />
+      <p class="mt-5 max-w-md text-lg leading-relaxed text-white/70">
         {t.contact.intro}
       </p>
 
-      <dl class="mt-12 space-y-8 border-t border-white/15 pt-8">
+      <dl class="mt-10 space-y-7 border-t border-white/15 pt-7">
         <div>
-          <dt class="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-brand-300">
+          <dt class="text-sm font-semibold text-brand-300">
             {t.contact.emailLabel}
           </dt>
           <dd class="mt-2">
@@ -48,51 +37,80 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         </div>
 
         <div>
-          <dt class="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-brand-300">
+          <dt class="text-sm font-semibold text-brand-300">
             {t.contact.locationsLabel}
           </dt>
-          <dd class="mt-3 space-y-1 text-sm text-white/65">
-            {t.contact.locations.map((location) => <p>{location}</p>)}
+          <dd class="mt-3 space-y-1 text-sm text-white/70">
+            {t.contact.locations.map((location) => (
+              <p>{location}</p>
+            ))}
           </dd>
         </div>
       </dl>
 
-      <p class="mt-10 max-w-sm text-sm leading-relaxed text-white/55">
+      <p class="mt-8 max-w-sm text-sm leading-relaxed text-white/60">
         {t.contact.note}
       </p>
     </div>
 
-    <div class="lg:col-span-7" data-reveal>
+    <div class="lg:col-span-7">
       <form
         data-contact-form
-        data-sending={t.contact.form.sending}
-        data-success={t.contact.form.success}
-        data-error={t.contact.form.error}
-        class="bg-white p-6 text-navy-900 shadow-2xl shadow-navy-950/40 md:p-9"
+        action="/api/contact"
+        method="post"
+        aria-busy="false"
+        data-sending={form.sending}
+        data-success={form.success}
+        data-error-name={form.errors.name}
+        data-error-email={form.errors.email}
+        data-error-message={form.errors.message}
+        data-error-captcha={form.errors.captcha}
+        data-error-network={form.errors.network}
+        data-error-config={form.errors.config}
+        class="bg-white p-6 text-navy-900 shadow-2xl shadow-navy-950/40 md:p-8"
       >
         <div class="hidden" aria-hidden="true">
           <label for="website">Website</label>
-          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+          <input
+            type="text"
+            id="website"
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+          />
         </div>
 
         <input type="hidden" name="lang" value={lang} />
 
         <div class="grid gap-5 sm:grid-cols-2">
           <div>
-            <label class="field-label" for="name">{t.contact.form.name}</label>
+            <label class="field-label" for="name">
+              {form.name}
+            </label>
             <input
               class="field"
               id="name"
               name="name"
               type="text"
               required
+              minlength="2"
               maxlength="120"
               autocomplete="name"
+              aria-describedby="name-error"
             />
+            <p
+              id="name-error"
+              data-field-error="name"
+              class="field-error"
+              hidden
+            ></p>
           </div>
 
           <div>
-            <label class="field-label" for="company">{t.contact.form.company}</label>
+            <label class="field-label" for="company">
+              {form.company}{" "}
+              <span class="font-normal text-ink-500">({form.optional})</span>
+            </label>
             <input
               class="field"
               id="company"
@@ -104,7 +122,9 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
           </div>
 
           <div>
-            <label class="field-label" for="email">{t.contact.form.email}</label>
+            <label class="field-label" for="email">
+              {form.email}
+            </label>
             <input
               class="field"
               id="email"
@@ -113,15 +133,20 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
               required
               maxlength="200"
               autocomplete="email"
+              aria-describedby="email-error"
             />
+            <p
+              id="email-error"
+              data-field-error="email"
+              class="field-error"
+              hidden
+            ></p>
           </div>
 
           <div>
             <label class="field-label" for="phone">
-              {t.contact.form.phone}
-              <span class="font-normal normal-case tracking-normal text-ink-500">
-                ({t.contact.form.optional})
-              </span>
+              {form.phone}{" "}
+              <span class="font-normal text-ink-500">({form.optional})</span>
             </label>
             <input
               class="field"
@@ -135,21 +160,35 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         </div>
 
         <div class="mt-5">
-          <label class="field-label" for="message">{t.contact.form.message}</label>
+          <label class="field-label" for="message">
+            {form.message}
+          </label>
           <textarea
             class="field min-h-36 resize-y"
             id="message"
             name="message"
             rows="5"
             required
+            minlength="10"
             maxlength="4000"
-            placeholder={t.contact.form.messagePlaceholder}
+            placeholder={form.messagePlaceholder}
+            aria-describedby="message-error"
           ></textarea>
+          <p
+            id="message-error"
+            data-field-error="message"
+            class="field-error"
+            hidden
+          ></p>
         </div>
 
         {turnstileSiteKey && (
           <div class="mt-5">
-            <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light"></div>
+            <div
+              class="cf-turnstile"
+              data-sitekey={turnstileSiteKey}
+              data-theme="light"
+            ></div>
             <script
               is:inline
               src="https://challenges.cloudflare.com/turnstile/v0/api.js"
@@ -161,10 +200,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 
         <div class="mt-6 flex flex-col gap-4 border-t border-navy-900/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p class="max-w-xs text-xs leading-relaxed text-ink-500">
-            {t.contact.form.privacy}
+            {form.privacy}
           </p>
           <button type="submit" data-submit class="btn-primary shrink-0">
-            {t.contact.form.submit}
+            {form.submit}
             <Arrow />
           </button>
         </div>
@@ -174,72 +213,14 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
           role="status"
           aria-live="polite"
           class="mt-4 min-h-5 text-sm font-medium text-brand-700"
-        >
-        </p>
+        ></p>
       </form>
     </div>
   </div>
 </section>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+  import { initContactForm } from "../scripts/contact-form";
 
-  if (form) {
-    const button = form.querySelector<HTMLButtonElement>("[data-submit]");
-    const status = form.querySelector<HTMLElement>("[data-form-status]");
-    const defaultButtonText = button?.innerHTML ?? "";
-
-    const setStatus = (message: string, tone: "success" | "error") => {
-      if (!status) return;
-      status.textContent = message;
-      status.classList.remove(
-        "text-brand-700",
-        "text-emerald-700",
-        "text-red-700",
-      );
-      status.classList.add(tone === "success" ? "text-emerald-700" : "text-red-700");
-    };
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-
-      if (!form.reportValidity()) return;
-
-      if (button) {
-        button.disabled = true;
-        button.textContent = form.dataset.sending ?? "";
-        button.classList.add("opacity-70");
-      }
-      if (status) {
-        status.textContent = "";
-        status.className = "mt-4 min-h-5 text-sm font-medium";
-      }
-
-      const payload = Object.fromEntries(new FormData(form).entries());
-
-      try {
-        const response = await fetch("/api/contact", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-
-        if (!response.ok) {
-          throw new Error("request_failed");
-        }
-
-        form.reset();
-        (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
-        setStatus(form.dataset.success ?? "", "success");
-      } catch {
-        setStatus(form.dataset.error ?? "", "error");
-      } finally {
-        if (button) {
-          button.disabled = false;
-          button.innerHTML = defaultButtonText;
-          button.classList.remove("opacity-70");
-        }
-      }
-    });
-  }
+  initContactForm();
 </script>
