@@ -92,7 +92,7 @@ The endpoint accepts JSON from the enhanced form and `application/x-www-form-url
 
 ### Environment variables
 
-Set these in Cloudflare Pages → Settings → Environment variables. For local Function testing, copy `.dev.vars.example` to `.dev.vars`; for local builds that need Turnstile, copy `.env.example` to `.env`.
+Copy `.env.example` to `.env` for local work. Astro reads `PUBLIC_TURNSTILE_SITE_KEY` at build time; `wrangler pages dev --env-file .env` reads the same file for local Pages Functions. In Cloudflare Pages, set every variable below in Settings → Environment variables; mark the API keys and Turnstile secret as encrypted.
 
 | Variable                    | Scope             | Purpose                                                                         |
 | --------------------------- | ----------------- | ------------------------------------------------------------------------------- |

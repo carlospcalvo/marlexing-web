@@ -12,7 +12,7 @@
     "test": "vitest run",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "pages:dev": "pnpm build && wrangler pages dev dist"
+    "pages:dev": "pnpm build && wrangler pages dev dist --env-file .env"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
