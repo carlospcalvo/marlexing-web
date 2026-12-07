@@ -1,0 +1,38 @@
+---
+import type { Content } from "../data/content";
+
+interface Props {
+  t: Content;
+}
+
+const { t } = Astro.props;
+---
+
+<section class="bg-brand-50 py-20 md:py-28">
+  <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-4" data-reveal>
+      <p class="eyebrow">{t.sectors.eyebrow}</p>
+      <h2 class="mt-4 font-serif text-3xl font-semibold leading-[1.1] tracking-[-0.02em] text-navy-900 md:text-4xl">
+        {t.sectors.title}
+      </h2>
+    </div>
+
+    <div class="grid gap-8 sm:grid-cols-3 lg:col-span-8" data-reveal>
+      {
+        t.sectors.items.map((sector, index) => (
+          <div class="border-t border-navy-900/15 pt-5">
+            <span class="text-[0.65rem] font-semibold tracking-[0.2em] text-brand-700">
+              0{index + 1}
+            </span>
+            <h3 class="mt-4 font-serif text-xl font-semibold text-navy-900">
+              {sector.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-600">
+              {sector.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

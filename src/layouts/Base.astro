@@ -1,0 +1,148 @@
+---
+import "../styles/global.css";
+import type { Lang } from "../data/content";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+}
+
+const { lang, title, description } = Astro.props;
+const site = Astro.site ?? new URL("https://marlexing.com");
+const canonical = new URL(Astro.url.pathname, site);
+const isSpanish = lang === "es";
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Marlexing S.A.",
+  url: "https://marlexing.com",
+  logo: "https://marlexing.com/brand/logo-color.png",
+  email: "info@marlexing.com",
+  description,
+  areaServed: [
+    { "@type": "Country", name: "Uruguay" },
+    { "@type": "Country", name: "Argentina" },
+  ],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Montevideo",
+    addressCountry: "UY",
+  },
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="alternate" hreflang="es" href="https://marlexing.com/" />
+    <link rel="alternate" hreflang="en" href="https://marlexing.com/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://marlexing.com/" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0a2540" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Marlexing" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content="https://marlexing.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={isSpanish ? "es_UY" : "en_US"} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://marlexing.com/og-image.jpg" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body class="bg-paper text-navy-900">
+    <slot />
+
+    <script>
+      const header = document.querySelector<HTMLElement>("[data-header]");
+      const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+      const menu = document.querySelector<HTMLElement>("[data-mobile-menu]");
+      const label = document.querySelector<HTMLElement>("[data-menu-label]");
+
+      const onScroll = () => {
+        header?.classList.toggle("is-scrolled", window.scrollY > 24);
+      };
+
+      const setMenu = (open: boolean) => {
+        toggle?.setAttribute("aria-expanded", String(open));
+        menu?.setAttribute("data-open", String(open));
+        header?.classList.toggle("is-open", open);
+        document.body.classList.toggle("overflow-hidden", open);
+        if (label) {
+          label.textContent = open
+            ? (label.dataset.closeLabel ?? "")
+            : (label.dataset.openLabel ?? "");
+        }
+        toggle?.querySelector("[data-icon-open]")?.classList.toggle("hidden", open);
+        toggle?.querySelector("[data-icon-close]")?.classList.toggle("hidden", !open);
+      };
+
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      toggle?.addEventListener("click", () => {
+        const isOpen = toggle.getAttribute("aria-expanded") === "true";
+        setMenu(!isOpen);
+      });
+
+      menu?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setMenu(false));
+      });
+
+      window
+        .matchMedia("(min-width: 1024px)")
+        .addEventListener("change", (event) => {
+          if (event.matches) setMenu(false);
+        });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") setMenu(false);
+      });
+
+      const revealItems = document.querySelectorAll<HTMLElement>("[data-reveal]");
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      if ("IntersectionObserver" in window && !reducedMotion) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+        );
+        revealItems.forEach((item) => observer.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+      }
+    </script>
+  </body>
+</html>

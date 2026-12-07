@@ -1,0 +1,18 @@
+---
+interface Props {
+  class?: string;
+  loading?: "eager" | "lazy";
+}
+
+const { class: className = "", loading = "eager" } = Astro.props;
+---
+
+<img
+  src="/brand/logo-white.png"
+  alt="Marlexing"
+  width="816"
+  height="161"
+  loading={loading}
+  decoding="async"
+  class={className}
+/>

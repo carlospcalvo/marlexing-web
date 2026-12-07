@@ -1,0 +1,28 @@
+---
+import type { Content } from "../data/content";
+
+interface Props {
+  t: Content;
+}
+
+const { t } = Astro.props;
+---
+
+<section class="border-b border-navy-900/10 bg-white py-10 md:py-12" aria-label={t.brands.label}>
+  <div class="wrap grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
+    <div class="lg:col-span-4">
+      <p class="eyebrow">{t.brands.label}</p>
+      <p class="mt-2 text-sm leading-relaxed text-ink-500">{t.brands.note}</p>
+    </div>
+
+    <ul class="flex flex-wrap items-center gap-x-7 gap-y-3 lg:col-span-8 lg:justify-end">
+      {
+        t.brands.items.map((brand) => (
+          <li class="font-serif text-lg text-navy-900/70 transition-colors hover:text-navy-900 md:text-xl">
+            {brand}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

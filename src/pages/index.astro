@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import Landing from "../components/Landing.astro";
+import { content } from "../data/content";
+
+const t = content.es;
+---
+
+<Base lang="es" title={t.meta.title} description={t.meta.description}>
+  <Landing lang="es" t={t} />
+</Base>

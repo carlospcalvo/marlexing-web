@@ -1,0 +1,85 @@
+---
+import Logo from "./Logo.astro";
+import type { Content, Lang } from "../data/content";
+
+interface Props {
+  lang: Lang;
+  t: Content;
+}
+
+const { lang, t } = Astro.props;
+const home = lang === "es" ? "/" : "/en/";
+const otherLang = lang === "es" ? "/en/" : "/";
+const navItems = [
+  { label: t.nav.about, href: "#empresa" },
+  { label: t.nav.services, href: "#servicios" },
+  { label: t.nav.contact, href: "#contacto" },
+];
+---
+
+<footer class="bg-navy-950 text-white">
+  <div class="wrap py-14 md:py-20">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <a href={home} aria-label={t.nav.home} class="inline-block">
+          <Logo class="h-9 w-auto" loading="lazy" />
+        </a>
+        <p class="mt-6 max-w-sm text-sm leading-relaxed text-white/60">
+          {t.footer.tagline}
+        </p>
+      </div>
+
+      <div class="lg:col-span-3">
+        <p class="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-brand-300">
+          {t.footer.navLabel}
+        </p>
+        <ul class="mt-4 space-y-2">
+          {
+            navItems.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-sm text-white/60 transition-colors hover:text-white"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="lg:col-span-4">
+        <p class="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-brand-300">
+          {t.footer.contactLabel}
+        </p>
+        <a
+          href={`mailto:${t.contact.email}`}
+          class="mt-4 inline-block font-serif text-xl text-white transition-colors hover:text-brand-300"
+        >
+          {t.contact.email}
+        </a>
+
+        <p class="mt-6 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-brand-300">
+          {t.footer.locationsLabel}
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-white/60">
+          {t.contact.locations.join(" · ")}
+        </p>
+
+        <a
+          href={otherLang}
+          hreflang={lang === "es" ? "en" : "es"}
+          class="mt-7 inline-flex items-center gap-2 border border-white/15 px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-white/60 transition-colors hover:border-white/40 hover:text-white"
+        >
+          {t.nav.language}
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+      <p>{t.footer.rights}</p>
+      <p>{t.footer.trademarks}</p>
+    </div>
+  </div>
+</footer>

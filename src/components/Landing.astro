@@ -1,0 +1,31 @@
+---
+import Header from "./Header.astro";
+import Hero from "./Hero.astro";
+import Brands from "./Brands.astro";
+import About from "./About.astro";
+import Services from "./Services.astro";
+import Sectors from "./Sectors.astro";
+import Contact from "./Contact.astro";
+import Footer from "./Footer.astro";
+import type { Content, Lang } from "../data/content";
+
+interface Props {
+  lang: Lang;
+  t: Content;
+}
+
+const { lang, t } = Astro.props;
+---
+
+<Header lang={lang} t={t} />
+
+<main>
+  <Hero t={t} />
+  <Brands t={t} />
+  <About t={t} />
+  <Services t={t} />
+  <Sectors t={t} />
+  <Contact t={t} lang={lang} />
+</main>
+
+<Footer lang={lang} t={t} />
