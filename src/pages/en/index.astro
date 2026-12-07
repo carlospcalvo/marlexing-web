@@ -6,6 +6,11 @@ import { content } from "../../data/content";
 const t = content.en;
 ---
 
-<Base lang="en" title={t.meta.title} description={t.meta.description}>
+<Base
+  lang="en"
+  title={t.meta.title}
+  description={t.meta.description}
+  skipLabel={t.nav.skip}
+>
   <Landing lang="en" t={t} />
 </Base>
