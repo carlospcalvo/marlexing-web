@@ -1,0 +1,9 @@
+# Runtime variables for the Pages Function.
+# Copy to .dev.vars for `npm run pages:dev`.
+# In production, set these in Cloudflare Pages → Settings → Environment variables.
+RESEND_API_KEY=
+CONTACT_TO=info@marlexing.com
+# Must be an address on the domain verified in Resend.
+# If you verify the notifications.marlexing.com subdomain, use that here.
+CONTACT_FROM=Marlexing Web <web@notifications.marlexing.com>
+TURNSTILE_SECRET_KEY=
