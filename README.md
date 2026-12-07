@@ -104,15 +104,27 @@ Copy `.env.example` to `.env` for local work. Astro reads `PUBLIC_TURNSTILE_SITE
 
 ### Resend setup
 
-1. Create a Resend account and add the sending domain. Prefer the `notifications.marlexing.com` subdomain so it does not collide with Purelymail's root-domain MX/SPF/DKIM records.
-2. Add the DNS records Resend gives you in Cloudflare DNS.
-3. Verify the domain in Resend.
-4. Set `CONTACT_FROM` to an address on that verified domain (the default uses `web@notifications.marlexing.com`).
-5. Send a test through the deployed form and confirm delivery and `Reply-To`.
+1. Create a Resend account and add `notifications.marlexing.com` as the sending domain. Keeping it on a subdomain avoids colliding with Purelymail's root-domain MX, SPF and DMARC records.
+2. Add the records Resend shows in Cloudflare DNS. For a standard setup, expect a DKIM record at `resend._domainkey.notifications`, plus an SPF TXT and bounce MX on `send.notifications`. Newer Resend domains may show CNAME records instead; copy exactly what the dashboard lists.
+3. Add a temporary DMARC record at `_dmarc.notifications` with `v=DMARC1; p=none; rua=mailto:...` while testing. The root domain currently uses Purelymail's `p=reject`, and a subdomain policy keeps a misconfigured first send from being rejected.
+4. Click **Verify DNS records** in Resend and wait for the domain to read **Verified**.
+5. Set `CONTACT_FROM` to an address on that verified domain (the default is `web@notifications.marlexing.com`). This is a send-only address; it does not need a mailbox, because replies go to the visitor via `Reply-To`.
+6. Make sure `CONTACT_TO` is a real, monitored inbox. Purelymail's MX is already live on `marlexing.com`, so `info@marlexing.com` can receive once the mailbox or alias exists.
+7. Send a test through the deployed form and confirm delivery and `Reply-To`.
+
+If Resend returns `send_failed`, check the domain status, the `from` address and the Resend logs. If the endpoint returns `email_not_configured`, `RESEND_API_KEY` is missing.
 
 ### Turnstile
 
-Turnstile is optional. If `PUBLIC_TURNSTILE_SITE_KEY` is set at build time, the widget renders. If `TURNSTILE_SECRET_KEY` is set at runtime, the Function rejects missing or invalid tokens.
+1. In Cloudflare → Turnstile → **Add widget**, create a managed widget for `marlexing.com` and `www.marlexing.com`. Add the preview `*.pages.dev` hostname if the form should work there. Keep localhost off the production widget.
+2. Copy the **Site Key** into `PUBLIC_TURNSTILE_SITE_KEY` and the **Secret Key** into `TURNSTILE_SECRET_KEY`.
+3. The site key is build-time. Restart `pnpm dev` or rebuild with `pnpm pages:dev`, and set both variables in Cloudflare Pages before rebuilding.
+4. For local development, use Cloudflare's always-pass test pair instead of real keys:
+   - `PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA`
+   - `TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA`
+5. Verify that the widget renders, that `challenges.cloudflare.com` loads, and that a submission reaches Resend. A `110200` widget error means the hostname is not allowed; `captcha_required` means the token never reached the server; `captcha_failed` means the site key and secret do not belong together or test/production keys were mixed.
+
+Keep both Turnstile variables set or both empty. Setting only the secret makes every submission fail; setting only the site key renders a widget whose token the server ignores.
 
 ### Rate limiting
 
