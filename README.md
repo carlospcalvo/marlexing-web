@@ -2,19 +2,19 @@
 
 Bilingual (Spanish/English) landing page for Marlexing S.A., built with Astro and Tailwind CSS and deployed as a static site on Cloudflare Pages.
 
-The design direction is "heritage industrial": navy, white and pale blue from the original logo, IBM Plex Serif headlines, IBM Plex Sans body copy, and the four-point star from the mark used as a recurring graphic device.
+The design direction is "heritage industrial": navy, white and pale blue from the original logo, IBM Plex Serif headlines, IBM Plex Sans body copy. The four-point star stays in the logo and favicon rather than acting as decorative page furniture.
 
 ## Stack
 
-| Piece | Choice |
-|---|---|
-| Framework | Astro 7, static output, TypeScript |
-| Styling | Tailwind CSS 4 (CSS-first `@theme` tokens) |
-| Fonts | Self-hosted IBM Plex Sans / IBM Plex Serif via Fontsource |
-| Content | Typed copy in `src/data/content.ts`, no CMS |
-| Contact form | Cloudflare Pages Function + Resend + optional Turnstile |
-| Hosting | Cloudflare Pages |
-| Analytics | Not installed. Cloudflare Web Analytics is the intended addition. |
+| Piece        | Choice                                                            |
+| ------------ | ----------------------------------------------------------------- |
+| Framework    | Astro 7, static output, TypeScript                                |
+| Styling      | Tailwind CSS 4 (CSS-first `@theme` tokens)                        |
+| Fonts        | Self-hosted IBM Plex Sans / IBM Plex Serif via Fontsource         |
+| Content      | Typed copy in `src/data/content.ts`, no CMS                       |
+| Contact form | Cloudflare Pages Function + Resend + optional Turnstile           |
+| Hosting      | Cloudflare Pages                                                  |
+| Analytics    | Not installed. Cloudflare Web Analytics is the intended addition. |
 
 ## Local development
 
@@ -26,6 +26,9 @@ pnpm dev        # http://localhost:4321
 pnpm build      # static output in dist/
 pnpm preview    # preview the built site
 pnpm check      # Astro/TypeScript diagnostics
+pnpm test       # Vitest unit tests
+pnpm format     # Prettier
+pnpm format:check
 ```
 
 The contact form is a Pages Function. `astro dev` does not serve Functions, so use:
@@ -49,10 +52,14 @@ pnpm pages:dev  # builds, then wrangler pages dev dist
 │  ├─ assets/images/            # source photos, optimized at build
 │  ├─ components/               # Header, Hero, About, Services, etc.
 │  ├─ data/content.ts           # all ES/EN copy
-│  ├─ layouts/Base.astro        # metadata, JSON-LD, scripts
+│  ├─ layouts/Base.astro        # metadata, JSON-LD, skip link
+│  ├─ lib/navigation.ts         # shared nav/language config
+│  ├─ scripts/                  # header/dialog + contact form modules
 │  ├─ pages/index.astro         # Spanish
 │  ├─ pages/en/index.astro      # English
-│  └─ styles/global.css         # tokens, components, motion
+│  ├─ pages/404.astro           # branded 404
+│  └─ styles/global.css         # tokens and components
+├─ .github/workflows/ci.yml     # format, check, test, build
 ├─ astro.config.mjs
 ├─ wrangler.toml
 └─ .env.example
@@ -62,7 +69,7 @@ pnpm pages:dev  # builds, then wrangler pages dev dist
 
 All visible copy lives in [`src/data/content.ts`](src/data/content.ts), split into `es` and `en` objects with the same shape. Components receive the locale object, so adding or changing copy is a single-file edit.
 
-- **Do not** invent founding dates, certifications, client names, project counts or official representation claims. The copy currently says the company *represented* brands in the past and uses “experience with” framing.
+- **Do not** invent founding dates, certifications, client names, project counts or official representation claims. The copy currently says the company _represented_ brands in the past and uses “experience with” framing.
 - **Contact details** are placeholders until confirmed: `info@marlexing.com` and “Montevideo · Buenos Aires”. No phone number or street address is published.
 - **Brand names** are plain text. No third-party logos are used, and the footer carries a trademark notice.
 
@@ -81,17 +88,19 @@ To change the palette, edit the tokens; components use semantic names (`bg-navy-
 
 Flow: form → `POST /api/contact` → validation + honeypot (`website` field) → optional Turnstile check → Resend API → email to `CONTACT_TO`, with the sender's address in `Reply-To`.
 
+The endpoint accepts JSON from the enhanced form and `application/x-www-form-urlencoded` from the no-JS fallback. JSON errors are mapped to field-level messages; form posts return a small HTML confirmation or error page, so the form still works when JavaScript is unavailable. A 15-second abort guard prevents a hung request from leaving the button disabled forever.
+
 ### Environment variables
 
 Set these in Cloudflare Pages → Settings → Environment variables. For local Function testing, copy `.dev.vars.example` to `.dev.vars`; for local builds that need Turnstile, copy `.env.example` to `.env`.
 
-| Variable | Scope | Purpose |
-|---|---|---|
-| `RESEND_API_KEY` | runtime secret | Resend API key. Without it the endpoint returns `503`. |
-| `CONTACT_TO` | runtime | Destination inbox, default `info@marlexing.com`. |
-| `CONTACT_FROM` | runtime | Verified Resend sender, e.g. `Marlexing Web <web@notifications.marlexing.com>`. |
-| `TURNSTILE_SECRET_KEY` | runtime secret | Optional. Enables server-side captcha validation. |
-| `PUBLIC_TURNSTILE_SITE_KEY` | build-time public | Optional. Renders the Turnstile widget. |
+| Variable                    | Scope             | Purpose                                                                         |
+| --------------------------- | ----------------- | ------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`            | runtime secret    | Resend API key. Without it the endpoint returns `503`.                          |
+| `CONTACT_TO`                | runtime           | Destination inbox, default `info@marlexing.com`.                                |
+| `CONTACT_FROM`              | runtime           | Verified Resend sender, e.g. `Marlexing Web <web@notifications.marlexing.com>`. |
+| `TURNSTILE_SECRET_KEY`      | runtime secret    | Optional. Enables server-side captcha validation.                               |
+| `PUBLIC_TURNSTILE_SITE_KEY` | build-time public | Optional. Renders the Turnstile widget.                                         |
 
 ### Resend setup
 
