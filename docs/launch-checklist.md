@@ -77,20 +77,22 @@ Sources:
 ## 5. Deploy
 
 - [ ] Create a Git repository and push `marlexing-web/`.
-- [ ] Create the Cloudflare Pages project.
-- [ ] Build command `pnpm build`; output `dist`; Node 24; pnpm 11 (detected from `pnpm-lock.yaml`, or set `PNPM_VERSION`).
+- [ ] Create the Cloudflare Worker project (or a Pages project if using the adapter).
+- [ ] Build command `pnpm build`; deploy command `npx wrangler deploy`; assets from `dist`; Node 24; pnpm 11 (detected from `pnpm-lock.yaml`, or set `PNPM_VERSION`).
+- [ ] Confirm `wrangler.toml` and `worker/index.ts` are committed.
 - [ ] Add environment variables for Production and Preview.
 - [ ] Add the custom domain and confirm HTTPS.
 - [ ] Confirm `www` redirects correctly.
 - [ ] Test `/` and `/en/` on mobile and desktop.
 - [ ] Test anchor navigation (`#empresa`, `#servicios`, `#contacto`).
 - [ ] Test the mobile menu, Escape key and focus behaviour.
-- [ ] Test with JavaScript disabled: content should remain visible.
+- [ ] Test the contact form with the production Turnstile widget and verify the Resend log.
+- [ ] Test with JavaScript disabled: content and the no-JS form fallback should work.
 - [ ] Check `robots.txt`, `sitemap-index.xml`, canonical and `hreflang`.
 - [ ] Validate the Open Graph image in a social preview tool.
 - [ ] Run Lighthouse (target 95+ accessibility, best practices, SEO).
 - [ ] Add Cloudflare Web Analytics (cookieless) if desired.
-- [ ] Configure a 404 page or confirm the platform default is acceptable.
+- [ ] Confirm the branded 404 page is served.
 
 ## 6. After launch
 

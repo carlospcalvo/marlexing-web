@@ -1,2 +1,9 @@
 name = "marlexing-web"
+main = "worker/index.ts"
 compatibility_date = "2026-12-03"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+not_found_handling = "404-page"

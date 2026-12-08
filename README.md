@@ -1,6 +1,6 @@
 # Marlexing website
 
-Bilingual (Spanish/English) landing page for Marlexing S.A., built with Astro and Tailwind CSS and deployed as a static site on Cloudflare Pages.
+Bilingual (Spanish/English) landing page for Marlexing S.A., built with Astro and Tailwind CSS and deployed on Cloudflare Workers Static Assets, with a Pages-compatible adapter for the contact form.
 
 The design direction is "heritage industrial": navy, white and pale blue from the original logo, IBM Plex Serif headlines, IBM Plex Sans body copy. The four-point star stays in the logo and favicon rather than acting as decorative page furniture.
 
@@ -12,8 +12,8 @@ The design direction is "heritage industrial": navy, white and pale blue from th
 | Styling      | Tailwind CSS 4 (CSS-first `@theme` tokens)                        |
 | Fonts        | Self-hosted IBM Plex Sans / IBM Plex Serif via Fontsource         |
 | Content      | Typed copy in `src/data/content.ts`, no CMS                       |
-| Contact form | Cloudflare Pages Function + Resend + optional Turnstile           |
-| Hosting      | Cloudflare Pages                                                  |
+| Contact form | Worker handler + Pages Function adapter + Resend + Turnstile      |
+| Hosting      | Cloudflare Workers Static Assets (Pages alternative supported)    |
 | Analytics    | Not installed. Cloudflare Web Analytics is the intended addition. |
 
 ## Local development
@@ -31,17 +31,25 @@ pnpm format     # Prettier
 pnpm format:check
 ```
 
-The contact form is a Pages Function. `astro dev` does not serve Functions, so use:
+`astro dev` serves the static site but not the contact endpoint. Use the full Worker stack locally:
 
 ```bash
-pnpm pages:dev  # builds, then wrangler pages dev dist
+pnpm worker:dev  # builds, then wrangler dev with assets + /api/contact
+```
+
+The Pages-specific adapter is still available:
+
+```bash
+pnpm pages:dev   # builds, then wrangler pages dev dist
 ```
 
 ## Project structure
 
 ```
 .
-├─ functions/api/contact.ts     # form endpoint (Resend)
+├─ worker/index.ts              # Worker: API route + static assets
+├─ worker/contact.ts            # shared form handler (Resend)
+├─ functions/api/contact.ts     # Pages Function adapter
 ├─ public/
 │  ├─ brand/                    # logo files used by the site
 │  ├─ favicon.svg / .png
@@ -131,21 +139,46 @@ Keep both Turnstile variables set or both empty. Setting only the secret makes e
 
 The endpoint has a honeypot and validation but no per-IP rate limiter. Before or shortly after launch, add a Cloudflare WAF rate-limiting rule for `POST /api/contact` (for example, 5 requests per minute per IP).
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare
 
-1. Push this folder to a Git repository (GitHub/GitLab).
-2. In Cloudflare Pages, create a project from the repo.
+Cloudflare now presents Workers and Pages in one dashboard. This repo supports both, but the Worker path is the current default and matches Cloudflare's 2026 direction.
+
+### Workers Static Assets (current project)
+
+1. Push the repository to GitHub/GitLab.
+2. Connect the repo to the Worker project.
 3. Build settings:
-   - Framework preset: Astro
    - Build command: `pnpm build`
-   - Build output directory: `dist`
-   - Root directory: `marlexing-web` if the repo root is the parent folder
+   - Deploy command: `npx wrangler deploy`
+   - Root directory: blank if the repo root is `marlexing-web`; otherwise `marlexing-web`
    - Node version: 24 (also pinned in `.node-version`)
-4. Add the environment variables above to the Production environment (and Preview if you want the form to work there).
-5. Add `marlexing.com` as a custom domain. Cloudflare will create the DNS record; make sure `www` redirects to the apex or vice versa.
+4. Add the environment variables above to Production (and Preview if needed).
+5. Add `marlexing.com` under the Worker's custom domains. Add `www` and redirect it to the apex.
 6. Deploy, then test `/`, `/en/`, the form, the 404 path, and the security headers.
 
-`wrangler.toml` only pins the local compatibility date. The Pages project settings drive production builds.
+`wrangler.toml` is now the deployment configuration, not just a local compatibility file:
+
+```toml
+main = "worker/index.ts"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+not_found_handling = "404-page"
+```
+
+`run_worker_first` ensures `/api/contact` reaches the Worker instead of being treated as a missing static asset. If the build logs report “Missing entry-point to Worker script or to assets directory,” confirm this file and `worker/index.ts` are committed.
+
+### Pages (alternative)
+
+If you use a Pages project instead:
+
+```bash
+pnpm pages:deploy  # builds, then wrangler pages deploy dist
+```
+
+Pages reads `functions/api/contact.ts`, which imports the same handler from `worker/contact.ts`. It does not read `wrangler.toml`'s `[assets]` block, so the two deployment modes can coexist.
 
 ## Email and DNS
 

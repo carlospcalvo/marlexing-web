@@ -12,7 +12,10 @@
     "test": "vitest run",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "pages:dev": "pnpm build && wrangler pages dev dist --env-file .env"
+    "worker:dev": "pnpm build && wrangler dev --env-file .env",
+    "pages:dev": "pnpm build && wrangler pages dev dist --env-file .env",
+    "deploy:worker": "pnpm build && wrangler deploy",
+    "pages:deploy": "pnpm build && wrangler pages deploy dist --project-name marlexing-web"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
