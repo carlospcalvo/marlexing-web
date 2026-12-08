@@ -116,7 +116,7 @@ If Resend returns `send_failed`, check the domain status, the `from` address and
 
 ### Turnstile
 
-1. In Cloudflare → Turnstile → **Add widget**, create a managed widget for `marlexing.com` and `www.marlexing.com`. Add the preview `*.pages.dev` hostname if the form should work there. Keep localhost off the production widget.
+1. In Cloudflare → Turnstile → **Add widget**, create a managed widget for `marlexing.com` and `www.marlexing.com`. If you want the form to work on Pages preview URLs, also add the stable project hostname `marlexing-web.pages.dev`; Turnstile automatically authorizes its deployment subdomains, and it does not accept a literal `*`. Keep localhost off the production widget.
 2. Copy the **Site Key** into `PUBLIC_TURNSTILE_SITE_KEY` and the **Secret Key** into `TURNSTILE_SECRET_KEY`.
 3. The site key is build-time. Restart `pnpm dev` or rebuild with `pnpm pages:dev`, and set both variables in Cloudflare Pages before rebuilding.
 4. For local development, use Cloudflare's always-pass test pair instead of real keys:
