@@ -123,6 +123,7 @@ If Resend returns `send_failed`, check the domain status, the `from` address and
    - `PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA`
    - `TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA`
 5. Verify that the widget renders, that `challenges.cloudflare.com` loads, and that a submission reaches Resend. A `110200` widget error means the hostname is not allowed; `captcha_required` means the token never reached the server; `captcha_failed` means the site key and secret do not belong together or test/production keys were mixed.
+6. The widget markup is only emitted when the site key exists at build time. After adding or changing `PUBLIC_TURNSTILE_SITE_KEY`, rebuild and hard-reload the page. An already-open tab keeps the old HTML with no widget, which then submits without a token and looks like Turnstile is blocking the form.
 
 Keep both Turnstile variables set or both empty. Setting only the secret makes every submission fail; setting only the site key renders a widget whose token the server ignores.
 
