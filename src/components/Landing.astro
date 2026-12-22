@@ -1,10 +1,11 @@
 ---
 import Header from "./Header.astro";
 import Hero from "./Hero.astro";
-import Brands from "./Brands.astro";
+import Heritage from "./Heritage.astro";
 import About from "./About.astro";
 import Services from "./Services.astro";
-import Sectors from "./Sectors.astro";
+import Accessories from "./Accessories.astro";
+import Team from "./Team.astro";
 import Contact from "./Contact.astro";
 import Footer from "./Footer.astro";
 import type { Content, Lang } from "../data/content";
@@ -21,10 +22,11 @@ const { lang, t } = Astro.props;
 
 <main id="main">
   <Hero t={t} />
-  <Brands t={t} />
+  <Heritage t={t} />
   <About t={t} />
   <Services t={t} />
-  <Sectors t={t} />
+  <Accessories t={t} />
+  <Team t={t} />
   <Contact t={t} lang={lang} />
 </main>
 

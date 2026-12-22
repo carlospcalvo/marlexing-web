@@ -9,6 +9,7 @@ export function getNavItems(t: Content): NavItem[] {
   return [
     { label: t.nav.about, href: "#empresa" },
     { label: t.nav.services, href: "#servicios" },
+    { label: t.nav.team, href: "#equipo" },
     { label: t.nav.contact, href: "#contacto" },
   ];
 }

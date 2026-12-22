@@ -21,9 +21,6 @@ const navItems = getNavItems(t);
         <a href={home} aria-label={t.nav.home} class="inline-block">
           <Logo class="h-9 w-auto" loading="lazy" />
         </a>
-        <p class="mt-6 max-w-sm text-sm leading-relaxed text-white/60">
-          {t.footer.tagline}
-        </p>
       </div>
 
       <nav class="lg:col-span-3" aria-label={t.footer.navLabel}>
@@ -72,9 +69,8 @@ const navItems = getNavItems(t);
       </div>
     </div>
 
-    <div class="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+    <div class="mt-14 border-t border-white/10 pt-6 text-xs text-white/55">
       <p>{t.footer.rights}</p>
-      <p>{t.footer.trademarks}</p>
     </div>
   </div>
 </footer>

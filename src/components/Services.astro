@@ -14,14 +14,9 @@ const { t } = Astro.props;
   class="border-y border-navy-900/10 bg-white py-20 md:py-28"
 >
   <div class="wrap">
-    <div class="max-w-2xl">
-      <SectionHeading title={t.services.title} />
-      <p class="mt-5 text-lg leading-relaxed text-ink-600">
-        {t.services.intro}
-      </p>
-    </div>
+    <SectionHeading title={t.services.title} class="max-w-2xl" />
 
-    <div class="mt-12 border-t border-navy-900/10">
+    <div class="mt-10 border-t border-navy-900/10">
       {t.services.items.map((service) => (
         <article class="grid gap-2 border-b border-navy-900/10 py-6 sm:grid-cols-12 sm:gap-8">
           <h3 class="font-serif text-xl font-semibold text-navy-900 sm:col-span-4">

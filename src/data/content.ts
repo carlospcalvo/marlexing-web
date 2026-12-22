@@ -1,6 +1,5 @@
-// Copy is intentionally conservative: brands are presented as part of the
-// company's history, not as current official representations. Confirm every
-// factual claim, contact detail and brand agreement before launch.
+// Copy is intentionally conservative. Team contacts and the Robit logo were
+// supplied by the company. Confirm representation wording and roles before launch.
 export type Lang = "es" | "en";
 
 export interface Service {
@@ -8,9 +7,12 @@ export interface Service {
   description: string;
 }
 
-export interface Sector {
-  title: string;
-  description: string;
+export interface TeamMember {
+  name: string;
+  role: string;
+  phone: string;
+  phoneHref: string;
+  email: string;
 }
 
 export interface Content {
@@ -21,6 +23,7 @@ export interface Content {
   nav: {
     about: string;
     services: string;
+    team: string;
     contact: string;
     cta: string;
     menu: string;
@@ -37,9 +40,8 @@ export interface Content {
     secondaryCta: string;
     imageAlt: string;
   };
-  brands: {
-    label: string;
-    items: string[];
+  heritage: {
+    statement: string;
   };
   about: {
     title: string;
@@ -49,12 +51,18 @@ export interface Content {
   };
   services: {
     title: string;
-    intro: string;
     items: Service[];
   };
-  sectors: {
+  accessories: {
     title: string;
-    items: Sector[];
+    lead: string;
+    body: string;
+    benefits: string[];
+    brandAlt: string;
+  };
+  team: {
+    title: string;
+    members: TeamMember[];
   };
   contact: {
     title: string;
@@ -87,25 +95,39 @@ export interface Content {
     };
   };
   footer: {
-    tagline: string;
     navLabel: string;
     contactLabel: string;
     locationsLabel: string;
     rights: string;
-    trademarks: string;
   };
 }
+
+const team = {
+  email: {
+    gabriel: "gabrielpaganini@marlexing.com",
+    nonny: "nonnyrizzi@marlexing.com",
+    billy: "billyzeballos@marlexing.com",
+    marcela: "marcelacalvo@marlexing.com",
+  },
+  phone: {
+    gabriel: { display: "+54 9 11 3036-2673", href: "+5491130362673" },
+    nonny: { display: "+54 9 11 4035-3790", href: "+5491140353790" },
+    billy: { display: "+54 9 2966 508434", href: "+5492966508434" },
+    marcela: { display: "+54 9 11 3786-9331", href: "+5491137869331" },
+  },
+};
 
 export const content: Record<Lang, Content> = {
   es: {
     meta: {
-      title: "Marlexing | Equipos y repuestos para minería",
+      title: "Marlexing | Productos y accesorios para minería",
       description:
-        "Comercialización, representación y soporte de equipos para minería de superficie y subterránea, y construcción civil pesada. Uruguay y Argentina.",
+        "Comercialización y representación de productos y accesorios para minería de superficie y subterránea, y construcción civil pesada. Uruguay y Argentina.",
     },
     nav: {
       about: "Empresa",
       services: "Servicios",
+      team: "Equipo",
       contact: "Contacto",
       cta: "Hablemos",
       menu: "Menú",
@@ -115,40 +137,31 @@ export const content: Record<Lang, Content> = {
       skip: "Saltar al contenido",
     },
     hero: {
-      title: "Equipos y repuestos",
+      title: "Productos y accesorios",
       titleAccent: "para la minería.",
       subtitle:
-        "Comercialización, representación y soporte de equipos para minería de superficie y subterránea, y construcción civil pesada.",
+        "Comercialización y representación de productos y accesorios para minería de superficie y subterránea, y construcción civil pesada.",
       primaryCta: "Contactar",
       secondaryCta: "Ver servicios",
       imageAlt: "Equipo de minería en una galería subterránea",
     },
-    brands: {
-      label: "Trayectoria con marcas líderes",
-      items: ["Sandvik", "Normet", "Rammer", "Movax", "Sleipner", "Euromecc"],
+    heritage: {
+      statement:
+        "Una trayectoria forjada a través de la comercialización de marcas líderes en el mercado.",
     },
-    // TODO: confirm the founding year and the current status of each brand
-    // representation before publishing a timeline or "representative" claim.
     about: {
       title: "Una empresa familiar, una nueva etapa.",
       paragraphs: [
-        "Marlexing comercializa equipos y accesorios para la industria minera de superficie y subterránea, y para la construcción civil pesada.",
+        "Marlexing comercializa productos y accesorios para la industria minera de superficie y subterránea, y para la construcción civil pesada.",
         "A lo largo de su trayectoria, la empresa representó marcas internacionales y acompañó operaciones en Uruguay y Argentina, desde la provisión de equipos hasta los repuestos y el soporte técnico.",
-        "Hoy iniciamos una nueva etapa con el mismo enfoque: equipos confiables, respaldo técnico y una relación directa con cada cliente.",
+        "Hoy iniciamos una nueva etapa con el mismo enfoque: productos confiables, respaldo profesional y técnico y una relación directa con cada cliente.",
       ],
       quote: "Acompañamos al cliente desde el inicio del proyecto.",
       imageAlt: "Operario de minería en una galería subterránea",
     },
     services: {
-      title: "Equipos, repuestos y representación.",
-      intro:
-        "Una estructura comercial y técnica para acompañar su operación, desde la elección del equipo hasta el repuesto que la mantiene en marcha.",
+      title: "Representación y repuestos.",
       items: [
-        {
-          title: "Equipos",
-          description:
-            "Equipos para minería de superficie y subterránea, y para construcción civil pesada.",
-        },
         {
           title: "Representación de marcas",
           description:
@@ -159,39 +172,52 @@ export const content: Record<Lang, Content> = {
           description:
             "Provisión de repuestos, accesorios y componentes para mantener la operación en marcha.",
         },
+      ],
+    },
+    accessories: {
+      title: "Accesorios de perforación que marcan la diferencia",
+      lead: "Tecnología + calidad · Resistencia + alto rendimiento",
+      body: "Consumibles que hacen posible el mejor resultado de perforación.",
+      benefits: ["Más rendimiento", "Más metros", "Mayor eficiencia"],
+      brandAlt: "Robit",
+    },
+    team: {
+      title: "Equipo",
+      members: [
         {
-          title: "Soporte técnico",
-          description:
-            "Puesta en marcha, capacitación de operadores, asistencia técnica in situ y remota.",
+          name: "Gabriel Paganini",
+          role: "Ing. de Minas QP, Ingeniería de Proyectos Mineros",
+          phone: team.phone.gabriel.display,
+          phoneHref: team.phone.gabriel.href,
+          email: team.email.gabriel,
+        },
+        {
+          name: "Nonny Rizzi",
+          role: "Área Comercial y Comunicación, impulsora de este proyecto",
+          phone: team.phone.nonny.display,
+          phoneHref: team.phone.nonny.href,
+          email: team.email.nonny,
+        },
+        {
+          name: "Billy Zeballos",
+          role: "Especialista en Perforación y Operación en Mina, Instructor",
+          phone: team.phone.billy.display,
+          phoneHref: team.phone.billy.href,
+          email: team.email.billy,
+        },
+        {
+          name: "Marcela Calvo",
+          role: "Gestión y Logística",
+          phone: team.phone.marcela.display,
+          phoneHref: team.phone.marcela.href,
+          email: team.email.marcela,
         },
       ],
     },
-    sectors: {
-      title: "Minería y construcción civil pesada.",
-      items: [
-        {
-          title: "Minería subterránea",
-          description:
-            "Equipos auxiliares, repuestos y soporte para operaciones subterráneas.",
-        },
-        {
-          title: "Minería de superficie",
-          description:
-            "Equipos y componentes para perforación, carga y movimiento de material.",
-        },
-        {
-          title: "Construcción civil pesada",
-          description:
-            "Soluciones para obras de infraestructura y movimiento de suelos.",
-        },
-      ],
-    },
-    // TODO: confirm that info@marlexing.com exists, who monitors it and whether
-    // a phone number or street address should be published.
     contact: {
       title: "Hablemos de su operación.",
       intro:
-        "Respondemos consultas sobre equipos, repuestos, representaciones y soporte técnico.",
+        "Respondemos consultas sobre productos, accesorios, repuestos y representaciones.",
       emailLabel: "Email",
       email: "info@marlexing.com",
       locationsLabel: "Presencia",
@@ -205,7 +231,7 @@ export const content: Record<Lang, Content> = {
         optional: "opcional",
         message: "Mensaje",
         messagePlaceholder:
-          "Cuéntenos qué equipo, repuesto o servicio necesita.",
+          "Cuéntenos qué producto, repuesto o accesorio necesita.",
         submit: "Enviar consulta",
         sending: "Enviando…",
         success:
@@ -224,25 +250,22 @@ export const content: Record<Lang, Content> = {
       },
     },
     footer: {
-      tagline:
-        "Equipos, repuestos y representación para minería y construcción civil pesada.",
       navLabel: "Navegación",
       contactLabel: "Contacto",
       locationsLabel: "Presencia",
-      rights: "© 2026 Marlexing S.A. Todos los derechos reservados.",
-      trademarks:
-        "Las marcas mencionadas pertenecen a sus respectivos titulares.",
+      rights: "© 2026 Marlexing. Todos los derechos reservados.",
     },
   },
   en: {
     meta: {
-      title: "Marlexing | Mining equipment and parts",
+      title: "Marlexing | Mining products and accessories",
       description:
-        "Equipment sales, brand representation, parts and technical support for surface and underground mining, and heavy civil construction. Uruguay and Argentina.",
+        "Sales and representation of products and accessories for surface and underground mining, and heavy civil construction. Uruguay and Argentina.",
     },
     nav: {
       about: "Company",
       services: "Services",
+      team: "Team",
       contact: "Contact",
       cta: "Get in touch",
       menu: "Menu",
@@ -252,38 +275,31 @@ export const content: Record<Lang, Content> = {
       skip: "Skip to content",
     },
     hero: {
-      title: "Equipment and parts",
+      title: "Products and accessories",
       titleAccent: "for mining.",
       subtitle:
-        "Equipment sales, brand representation and support for surface and underground mining, and heavy civil construction.",
+        "Sales and representation of products and accessories for surface and underground mining, and heavy civil construction.",
       primaryCta: "Contact us",
       secondaryCta: "Our services",
       imageAlt: "Mining equipment inside an underground tunnel",
     },
-    brands: {
-      label: "Experience with leading brands",
-      items: ["Sandvik", "Normet", "Rammer", "Movax", "Sleipner", "Euromecc"],
+    heritage: {
+      statement:
+        "A track record built by bringing leading brands to the market.",
     },
     about: {
       title: "A family company, a new chapter.",
       paragraphs: [
-        "Marlexing supplies equipment and accessories for the surface and underground mining industry, and for heavy civil construction.",
+        "Marlexing supplies products and accessories for the surface and underground mining industry, and for heavy civil construction.",
         "Throughout its history, the company has represented international brands and supported operations in Uruguay and Argentina, from equipment supply to parts and technical support.",
-        "Today we begin a new chapter with the same focus: reliable equipment, technical backing and a direct relationship with every customer.",
+        "Today we begin a new chapter with the same focus: reliable products, professional and technical backing, and a direct relationship with every customer.",
       ],
       quote: "We support the customer from the start of the project.",
       imageAlt: "Mining worker inside an underground tunnel",
     },
     services: {
-      title: "Equipment, parts and representation.",
-      intro:
-        "A commercial and technical structure to support your operation, from choosing the right equipment to the part that keeps it running.",
+      title: "Representation and parts.",
       items: [
-        {
-          title: "Equipment",
-          description:
-            "Equipment for surface and underground mining, and heavy civil construction.",
-        },
         {
           title: "Brand representation",
           description:
@@ -294,36 +310,52 @@ export const content: Record<Lang, Content> = {
           description:
             "Supply of parts, accessories and components to keep your operation running.",
         },
-        {
-          title: "Technical support",
-          description:
-            "Commissioning, operator training, on-site and remote technical assistance.",
-        },
       ],
     },
-    sectors: {
-      title: "Mining and heavy civil construction.",
-      items: [
+    accessories: {
+      title: "Drilling accessories that make the difference",
+      lead: "Technology + quality · Durability + high performance",
+      body: "Consumables that make the best drilling results possible.",
+      benefits: ["More performance", "More meters", "Greater efficiency"],
+      brandAlt: "Robit",
+    },
+    team: {
+      title: "Team",
+      members: [
         {
-          title: "Underground mining",
-          description:
-            "Auxiliary equipment, parts and support for underground operations.",
+          name: "Gabriel Paganini",
+          role: "Mining Engineer QP, Mining Project Engineering",
+          phone: team.phone.gabriel.display,
+          phoneHref: team.phone.gabriel.href,
+          email: team.email.gabriel,
         },
         {
-          title: "Surface mining",
-          description:
-            "Equipment and components for drilling, loading and material handling.",
+          name: "Nonny Rizzi",
+          role: "Commercial and Communications, project promoter",
+          phone: team.phone.nonny.display,
+          phoneHref: team.phone.nonny.href,
+          email: team.email.nonny,
         },
         {
-          title: "Heavy civil construction",
-          description: "Solutions for infrastructure works and earthmoving.",
+          name: "Billy Zeballos",
+          role: "Drilling and Mine Operations Specialist, Instructor",
+          phone: team.phone.billy.display,
+          phoneHref: team.phone.billy.href,
+          email: team.email.billy,
+        },
+        {
+          name: "Marcela Calvo",
+          role: "Management and Logistics",
+          phone: team.phone.marcela.display,
+          phoneHref: team.phone.marcela.href,
+          email: team.email.marcela,
         },
       ],
     },
     contact: {
       title: "Let's talk about your operation.",
       intro:
-        "We answer questions about equipment, parts, representations and technical support.",
+        "We answer questions about products, accessories, parts and representation.",
       emailLabel: "Email",
       email: "info@marlexing.com",
       locationsLabel: "Presence",
@@ -337,7 +369,7 @@ export const content: Record<Lang, Content> = {
         optional: "optional",
         message: "Message",
         messagePlaceholder:
-          "Tell us which equipment, part or service you need.",
+          "Tell us which product, part or accessory you need.",
         submit: "Send inquiry",
         sending: "Sending…",
         success:
@@ -356,13 +388,10 @@ export const content: Record<Lang, Content> = {
       },
     },
     footer: {
-      tagline:
-        "Equipment, parts and representation for mining and heavy civil construction.",
       navLabel: "Navigation",
       contactLabel: "Contact",
       locationsLabel: "Presence",
-      rights: "© 2026 Marlexing S.A. All rights reserved.",
-      trademarks: "Brand names mentioned belong to their respective owners.",
+      rights: "© 2026 Marlexing. All rights reserved.",
     },
   },
 };

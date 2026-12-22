@@ -3,10 +3,11 @@ import { content } from "../data/content";
 import { getLanguageSwitch, getNavItems } from "./navigation";
 
 describe("navigation", () => {
-  it("builds the three section links", () => {
+  it("builds the four section links", () => {
     expect(getNavItems(content.es)).toEqual([
       { label: "Empresa", href: "#empresa" },
       { label: "Servicios", href: "#servicios" },
+      { label: "Equipo", href: "#equipo" },
       { label: "Contacto", href: "#contacto" },
     ]);
   });

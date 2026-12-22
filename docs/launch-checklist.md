@@ -15,8 +15,8 @@ Internal checklist. Nothing here is legal advice. Confirm ownership, brand permi
 - [ ] Establish the current legal status of Marlexing S.A. and whether it can contract, own assets and operate.
 - [ ] Decide whether the domain stays personal (interim) or moves to the company.
 - [ ] Confirm who owns the Cloudflare account, billing method and recovery email.
-- [ ] Confirm the legal name to display in the footer (`Marlexing S.A.` is assumed).
-- [ ] Confirm permission to mention Sandvik, Normet, Rammer, Movax, Sleipner and Euromecc. Use text only until written permission for logos exists.
+- [ ] Confirm how the company name should appear publicly; the footer currently uses `Marlexing` without `S.A.`.
+- [ ] Confirm permission to use the Robit logo and representation wording. The old Sandvik/Normet/Rammer/Movax/Sleipner/Euromecc list has been removed from the site.
 - [ ] Decide whether a privacy policy is required for the contact form (Uruguay/Argentina, plus any EU visitors).
 
 ## 2. Content to verify before publishing
@@ -27,7 +27,8 @@ The site currently uses conservative copy. Verify each item:
 - [ ] Current brand representations and territories.
 - [ ] Whether the company still operates from Montevideo and Buenos Aires.
 - [ ] Contact email (`info@marlexing.com`) and who monitors it.
-- [ ] Whether to publish a phone number and street address.
+- [ ] Confirm the four team names, roles, phone numbers and emails in `src/data/content.ts`.
+- [ ] Whether to publish a street address.
 - [ ] Spanish/English copy review by a native English reviewer.
 - [ ] Any real project photos, equipment photos or old catalogues that can replace stock imagery.
 

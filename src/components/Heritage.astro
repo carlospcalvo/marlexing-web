@@ -1,0 +1,17 @@
+---
+import type { Content } from "../data/content";
+
+interface Props {
+  t: Content;
+}
+
+const { t } = Astro.props;
+---
+
+<div class="border-b border-navy-900/10 bg-white py-10 md:py-12">
+  <div class="wrap">
+    <p class="max-w-4xl font-serif text-xl leading-snug text-navy-900 md:text-2xl">
+      {t.heritage.statement}
+    </p>
+  </div>
+</div>

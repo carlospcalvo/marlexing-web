@@ -1,6 +1,6 @@
 # Marlexing website
 
-Bilingual (Spanish/English) landing page for Marlexing S.A., built with Astro and Tailwind CSS and deployed on Cloudflare Workers Static Assets, with a Pages-compatible adapter for the contact form.
+Bilingual (Spanish/English) landing page for Marlexing, built with Astro and Tailwind CSS and deployed on Cloudflare Workers Static Assets, with a Pages-compatible adapter for the contact form.
 
 The design direction is "heritage industrial": navy, white and pale blue from the original logo, IBM Plex Serif headlines, IBM Plex Sans body copy. The four-point star stays in the logo and favicon rather than acting as decorative page furniture.
 
@@ -77,9 +77,9 @@ pnpm pages:dev   # builds, then wrangler pages dev dist
 
 All visible copy lives in [`src/data/content.ts`](src/data/content.ts), split into `es` and `en` objects with the same shape. Components receive the locale object, so adding or changing copy is a single-file edit.
 
-- **Do not** invent founding dates, certifications, client names, project counts or official representation claims. The copy currently says the company _represented_ brands in the past and uses “experience with” framing.
-- **Contact details** are placeholders until confirmed: `info@marlexing.com` and “Montevideo · Buenos Aires”. No phone number or street address is published.
-- **Brand names** are plain text. No third-party logos are used, and the footer carries a trademark notice.
+- **Do not** invent founding dates, certifications, client names, project counts or official representation claims. The heritage statement is intentionally generic; the old brand list was removed.
+- **Contact details:** `info@marlexing.com`, the four team contacts and “Montevideo · Buenos Aires” are published. No street address is published.
+- **Robit** is the only third-party logo shown. It is used in the drilling-accessories section; keep confirmation of the representation and permission to use the mark on file.
 
 ### Design tokens
 
@@ -202,13 +202,13 @@ Before launch, confirm that `info@marlexing.com` exists and who monitors it. The
 - Logo: reconstructed from the archived Marlexing logo (Argentina Mining, 2010). The source JPEG is kept at `src/assets/brand/logo-source.jpg`.
   - The site uses a white silhouette (`public/brand/logo-white.png`) and a colour/transparent version (`public/brand/logo-color.png`).
   - **TODO:** trace the logo to a clean SVG (or obtain the original vector file) before printing or large-format use. The current files are raster and slightly soft.
-- Brand names (Sandvik, Normet, Rammer, Movax, Sleipner, Euromecc) are text references only. Do not add their logos without permission.
+- Robit logo: supplied by the company and sourced from the official Robit media kit. Processed into `public/brand/robit.png`; original kept at `src/assets/brand/robit-source.jpg`.
+- Team names, roles, phone numbers and emails were supplied by the company for publication. Keep them in sync with `src/data/content.ts`.
 
 ## Known placeholders / launch blockers
 
-- `info@marlexing.com` is not yet confirmed to exist.
-- Phone number and street address are intentionally omitted.
-- Current brand representation agreements need confirmation.
+- Street address is intentionally omitted.
+- Current brand representation agreements, especially Robit, need confirmation on file.
 - The company's legal status and domain ownership arrangement are unresolved.
 - Privacy notice is a short form note; add a proper privacy page if the site collects data at scale.
 
